@@ -1,0 +1,30 @@
+
+services:
+  backend:
+    build:
+      context: ./itam-backend
+      dockerfile: Dockerfile
+    container_name: itam-backend
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./itam-frontend
+      dockerfile: Dockerfile
+    container_name: itam-frontend
+    ports:
+      - "3000:80"
+    environment:
+      # Use backend service name for internal Docker DNS
+      - VITE_API_BASE=http://backend:8080
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
